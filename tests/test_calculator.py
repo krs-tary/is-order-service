@@ -42,3 +42,6 @@ class OrderTests(unittest.TestCase):
         orders = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(report(orders), dict(orders_processed=2, total_revenue=55080,
                                               average_check=27540))
+
+    def test_promo_disabled(self):
+        self.assertEqual(total(ticket(10000, promo="PROMO2026")), 10800)
