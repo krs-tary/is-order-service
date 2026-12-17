@@ -21,4 +21,7 @@ def calculate_order_total(order: dict) -> float:
     if subtotal > 5000:
         total_with_vat = total_with_vat * 0.90
 
+    if order.get("promo") == "PROMO2026" and subtotal >= 10000:
+        total_with_vat -= subtotal * 0.15 * (1 + VAT_RATE)
+
     return round(total_with_vat, 2)
