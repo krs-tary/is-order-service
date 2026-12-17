@@ -40,5 +40,10 @@ class OrderTests(unittest.TestCase):
     def test_source_data(self):
         path = Path(__file__).resolve().parents[1] / "data" / "orders.json"
         orders = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(report(orders), dict(orders_processed=2, total_revenue=55080,
-                                              average_check=27540))
+        self.assertEqual(report(orders), dict(orders_processed=2, total_revenue=46980,
+                                              average_check=23490))
+
+    def test_promo(self):
+        self.assertEqual(total(ticket(10000, promo="PROMO2026")), 9000)
+        self.assertEqual(total(ticket(9999, promo="PROMO2026")), 10798.92)
+        self.assertEqual(total(ticket(10000, promo="OTHER")), 10800)
