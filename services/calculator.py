@@ -14,6 +14,8 @@ def calculate_order_total(order: dict) -> float:
         amount += price * line["qty"]
 
     rate = Decimal("0.10") if amount > 5000 else Decimal(0)
+    if amount >= 10000 and order.get("promo") == "PROMO2026":
+        rate += Decimal("0.15")
     net = amount * (1 - rate)
     tax = net * VAT
     return float((net + tax).quantize(CENT, rounding=ROUND_HALF_UP))
